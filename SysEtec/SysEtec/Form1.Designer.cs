@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             menuStrip1 = new MenuStrip();
             cadastrosToolStripMenuItem = new ToolStripMenuItem();
             usuáriosToolStripMenuItem = new ToolStripMenuItem();
@@ -50,7 +51,13 @@
             suporteToolStripMenuItem = new ToolStripMenuItem();
             videosToolStripMenuItem = new ToolStripMenuItem();
             sairToolStripMenuItem = new ToolStripMenuItem();
+            STStatus = new StatusStrip();
+            SLDataHora = new ToolStripStatusLabel();
+            SLUsuario = new ToolStripStatusLabel();
+            DataHora = new System.Windows.Forms.Timer(components);
+            SLComputador = new ToolStripStatusLabel();
             menuStrip1.SuspendLayout();
+            STStatus.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -59,7 +66,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { cadastrosToolStripMenuItem, movimentaçõesToolStripMenuItem, relatóriosToolStripMenuItem, utilitáriosToolStripMenuItem, ajudaToolStripMenuItem, sairToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1127, 33);
+            menuStrip1.Size = new Size(1169, 33);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -150,24 +157,28 @@
             blocoDeNotasToolStripMenuItem.Name = "blocoDeNotasToolStripMenuItem";
             blocoDeNotasToolStripMenuItem.Size = new Size(289, 34);
             blocoDeNotasToolStripMenuItem.Text = "Bloco de Notas";
+            blocoDeNotasToolStripMenuItem.Click += blocoDeNotasToolStripMenuItem_Click;
             // 
             // calculadoraToolStripMenuItem
             // 
             calculadoraToolStripMenuItem.Name = "calculadoraToolStripMenuItem";
             calculadoraToolStripMenuItem.Size = new Size(289, 34);
             calculadoraToolStripMenuItem.Text = "Calculadora";
+            calculadoraToolStripMenuItem.Click += calculadoraToolStripMenuItem_Click;
             // 
             // catálogoDeProdutosToolStripMenuItem
             // 
             catálogoDeProdutosToolStripMenuItem.Name = "catálogoDeProdutosToolStripMenuItem";
             catálogoDeProdutosToolStripMenuItem.Size = new Size(289, 34);
             catálogoDeProdutosToolStripMenuItem.Text = "Catálogo de Produtos";
+            catálogoDeProdutosToolStripMenuItem.Click += catálogoDeProdutosToolStripMenuItem_Click;
             // 
             // cotaçãoDeMoedaToolStripMenuItem
             // 
             cotaçãoDeMoedaToolStripMenuItem.Name = "cotaçãoDeMoedaToolStripMenuItem";
             cotaçãoDeMoedaToolStripMenuItem.Size = new Size(289, 34);
             cotaçãoDeMoedaToolStripMenuItem.Text = "Cotação de moeda";
+            cotaçãoDeMoedaToolStripMenuItem.Click += cotaçãoDeMoedaToolStripMenuItem_Click;
             // 
             // ajudaToolStripMenuItem
             // 
@@ -195,12 +206,44 @@
             sairToolStripMenuItem.Text = "Sair";
             sairToolStripMenuItem.Click += sairToolStripMenuItem_Click;
             // 
+            // STStatus
+            // 
+            STStatus.ImageScalingSize = new Size(24, 24);
+            STStatus.Items.AddRange(new ToolStripItem[] { SLDataHora, SLUsuario, SLComputador });
+            STStatus.Location = new Point(0, 598);
+            STStatus.Name = "STStatus";
+            STStatus.Size = new Size(1169, 28);
+            STStatus.TabIndex = 3;
+            STStatus.Text = "statusStrip1";
+            // 
+            // SLDataHora
+            // 
+            SLDataHora.Name = "SLDataHora";
+            SLDataHora.Size = new Size(0, 21);
+            // 
+            // SLUsuario
+            // 
+            SLUsuario.Name = "SLUsuario";
+            SLUsuario.Size = new Size(0, 21);
+            // 
+            // DataHora
+            // 
+            DataHora.Enabled = true;
+            DataHora.Interval = 1000;
+            DataHora.Tick += DataHora_Tick;
+            // 
+            // SLComputador
+            // 
+            SLComputador.Name = "SLComputador";
+            SLComputador.Size = new Size(0, 21);
+            // 
             // FrmPrincipal
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Menu;
-            ClientSize = new Size(1127, 668);
+            ClientSize = new Size(1169, 626);
+            Controls.Add(STStatus);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
@@ -208,8 +251,11 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu principal";
             WindowState = FormWindowState.Maximized;
+            Load += FrmPrincipal_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            STStatus.ResumeLayout(false);
+            STStatus.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -238,5 +284,10 @@
         private ToolStripMenuItem suporteToolStripMenuItem;
         private ToolStripMenuItem videosToolStripMenuItem;
         private ToolStripMenuItem sairToolStripMenuItem;
+        private StatusStrip STStatus;
+        private ToolStripStatusLabel SLDataHora;
+        private ToolStripStatusLabel SLUsuario;
+        private System.Windows.Forms.Timer DataHora;
+        private ToolStripStatusLabel SLComputador;
     }
 }
